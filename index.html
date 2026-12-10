@@ -349,14 +349,14 @@
     margin-bottom: 8px;
   }
 </style>
-  <!-- POPUP MODAL FOR SCATTERED CARDS -->
-  <div id="note-modal" class="modal" onclick="closePopupNote()">
-    <div class="modal-content" onclick="event.stopPropagation()">
-      <span class="close-modal" onclick="closePopupNote()">×</span>
-      <p id="modal-text"></p>
-    </div>
+  <!-- POPUP MODAL FOR THE 7 CARD PICTURES -->
+<div id="bday-modal" class="bday-modal" onclick="closeBdayCard(event)">
+  <div class="bday-card-box">
+    <span class="close-card" onclick="document.getElementById('bday-modal').style.display='none'">×</span>
+    <div id="bday-card-tag" class="card-num">01 / 07 ✨</div>
+    <img id="bday-card-img" src="" alt="Birthday Card" style="width: 100%; max-height: 70vh; object-fit: contain; border-radius: 14px; margin-top: 8px;">
   </div>
-
+</div>
   <script src="script.js?v=2"></script>
 </body>
 </html>
