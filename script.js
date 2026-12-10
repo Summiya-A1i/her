@@ -46,7 +46,7 @@ function showPopupNote(message) {
 
 function closePopupNote() {
   document.getElementById("note-modal").classList.remove("active");
-} // <-- THIS WAS MISSING!
+}
 
 // Birthday Special 7 Hidden Sparkle Cards
 const bdayCards = {
