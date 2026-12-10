@@ -51,7 +51,7 @@
         <p>Tap to read my letters to you...</p>
       </div>
        <!-- BOX 4 COVER: Birthday Special -->
-      <div class="cover-box" onclick="openSection('songs-section')">
+      <div class="cover-box" onclick="openSection('birthday-section')">
         <span class="cover-tag">02 🎵</span>
         <h3>....</h3>
         <p>Tap to view...</p>
@@ -205,7 +205,150 @@
       </div>
     </div>
   </div>
+<!-- SECTION 4: BIRTHDAY SPECIAL -->
+<div id="birthday-section" class="sub-page">
+  <div class="mobile-container">
+    <button class="back-btn" onclick="goBack()">← Back to Secret Portal</button>
+    <h2 style="text-align: center; margin-bottom: 5px;">Birthday Special ✨</h2>
+    <p style="text-align: center; font-size: 0.9rem; opacity: 0.85; margin-bottom: 15px;">
+      Look around closely... tap the floating sparkles to find 7 hidden wishes ✨
+    </p>
 
+    <!-- MAGICAL SKY AREA -->
+    <div class="bday-sky">
+      <!-- 2 Decoy Photos of Her -->
+      <img src="images/p1.jpg" class="decoy-pic pic-one" alt="Memory 1" onclick="showEmptyToast(this)">
+      <img src="images/p2.jpg" class="decoy-pic pic-two" alt="Memory 2" onclick="showEmptyToast(this)">
+
+      <!-- 7 REAL HIDDEN CARDS (Sparkles) -->
+      <span class="sparkle" style="top: 12%; left: 18%;" onclick="openBdayCard(1)">✨</span>
+      <span class="sparkle" style="top: 22%; left: 78%;" onclick="openBdayCard(2)">✦</span>
+      <span class="sparkle" style="top: 44%; left: 14%;" onclick="openBdayCard(3)">⋆</span>
+      <span class="sparkle" style="top: 52%; left: 82%;" onclick="openBdayCard(4)">✨</span>
+      <span class="sparkle" style="top: 68%; left: 26%;" onclick="openBdayCard(5)">✦</span>
+      <span class="sparkle" style="top: 78%; left: 74%;" onclick="openBdayCard(6)">✨</span>
+      <span class="sparkle" style="top: 88%; left: 48%;" onclick="openBdayCard(7)">🌟</span>
+
+      <!-- DECOY SPARKLES (Nothing inside!) -->
+      <span class="sparkle" style="top: 16%; left: 52%;" onclick="showEmptyToast(this)">·</span>
+      <span class="sparkle" style="top: 35%; left: 48%;" onclick="showEmptyToast(this)">⋆</span>
+      <span class="sparkle" style="top: 60%; left: 55%;" onclick="showEmptyToast(this)">·</span>
+      <span class="sparkle" style="top: 82%; left: 15%;" onclick="showEmptyToast(this)">⋆</span>
+
+      <!-- Tiny floating message when she taps an empty sparkle or decoy pic -->
+      <div id="empty-toast" class="empty-toast">Just a little stardust... keep looking! ✨</div>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP MODAL FOR THE 7 CARDS -->
+<div id="bday-modal" class="bday-modal" onclick="closeBdayCard(event)">
+  <div class="bday-card-box">
+    <span class="close-card" onclick="document.getElementById('bday-modal').style.display='none'">×</span>
+    <div id="bday-card-tag" class="card-num">Card 01</div>
+    <h3 id="bday-card-title">Title</h3>
+    <p id="bday-card-text">Wish text goes here...</p>
+    <img id="bday-card-img" src="" style="display:none; width:100%; border-radius:12px; margin-top:12px;">
+  </div>
+</div>
+
+<style>
+  .bday-sky {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  }
+  .sparkle {
+    position: absolute;
+    font-size: 1.3rem;
+    color: #fff6d6;
+    text-shadow: 0 0 8px #ffb7c5, 0 0 14px #ffd700;
+    cursor: pointer;
+    user-select: none;
+    padding: 10px;
+    animation: twinkle 2.8s infinite ease-in-out;
+  }
+  .sparkle:nth-child(even) { animation-delay: 1.2s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  .decoy-pic {
+    position: absolute;
+    width: 115px;
+    height: 135px;
+    object-fit: cover;
+    border: 5px solid #fff;
+    border-bottom: 18px solid #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .pic-one { top: 24%; left: 32%; transform: rotate(-7deg); }
+  .pic-two { top: 54%; left: 38%; transform: rotate(6deg); }
+
+  .empty-toast {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(90, 45, 65, 0.85);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+  .bday-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .bday-card-box {
+    background: linear-gradient(135deg, #fff5f7, #ffeedd);
+    border: 2px solid #f7c5d0;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    color: #5c2c3d;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  }
+  .close-card {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #9e5a70;
+  }
+  .card-num {
+    display: inline-block;
+    background: #ffd6e0;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+</style>
   <!-- POPUP MODAL FOR SCATTERED CARDS -->
   <div id="note-modal" class="modal" onclick="closePopupNote()">
     <div class="modal-content" onclick="event.stopPropagation()">
