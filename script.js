@@ -48,26 +48,24 @@ function closePopupNote() {
   document.getElementById("note-modal").classList.remove("active");
 }
 
-// Birthday Special 7 Hidden Sparkle Cards
+// Birthday Special 7 Hidden Sparkle Card Images
 const bdayCards = {
-  1: { tag: "01 / 07 ✨", title: "Card One", text: "Write your first birthday card message here..." },
-  2: { tag: "02 / 07 🌸", title: "Card Two", text: "Write your second birthday card message here..." },
-  3: { tag: "03 / 07 💌", title: "Card Three", text: "Write your third birthday card message here..." },
-  4: { tag: "04 / 07 🦋", title: "Card Four", text: "Write your fourth birthday card message here..." },
-  5: { tag: "05 / 07 🌙", title: "Card Five", text: "Write your fifth birthday card message here..." },
-  6: { tag: "06 / 07 🍓", title: "Card Six", text: "Write your sixth birthday card message here..." },
-  7: { tag: "07 / 07 👑", title: "Card Seven", text: "Write your seventh birthday card message here..." }
+  1: { tag: "01 / 07 ✨", img: "images/card1.jpg" },
+  2: { tag: "02 / 07 🌸", img: "images/card2.jpg" },
+  3: { tag: "03 / 07 💌", img: "images/card3.jpg" },
+  4: { tag: "04 / 07 🦋", img: "images/card4.jpg" },
+  5: { tag: "05 / 07 🌙", img: "images/card5.jpg" },
+  6: { tag: "06 / 07 🍓", img: "images/card6.jpg" },
+  7: { tag: "07 / 07 👑", img: "images/card7.jpg" }
 };
 
 function openBdayCard(num) {
   const card = bdayCards[num];
   if (!card) return;
   document.getElementById('bday-card-tag').innerText = card.tag;
-  document.getElementById('bday-card-title').innerText = card.title;
-  document.getElementById('bday-card-text').innerText = card.text;
+  document.getElementById('bday-card-img').src = card.img;
   document.getElementById('bday-modal').style.display = 'flex';
 }
-
 function closeBdayCard(e) {
   if (e.target.id === 'bday-modal') {
     document.getElementById('bday-modal').style.display = 'none';
